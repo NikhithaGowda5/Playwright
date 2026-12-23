@@ -1,0 +1,3477 @@
+---
+swagger: '2.0'
+info:
+  description: This has list all the end points for Shoppers Stack
+    application
+  version: '1.0'
+  title: Shoppers Stack RESTful Web Service documentation
+  termsOfService: https://shoppersstack.com/services/software-development/
+  contact:
+    name: shoppersstack
+    url: https://shoppersstack.com/
+    email: test@shoppersstack.com
+  license:
+    name: Apache 2.0
+    url: https://shoppersstack.com/services/software-development/
+host: https://www.shoppersstack.com/shopping
+basePath: 
+tags:
+- name: Shopper Profile
+  description: Shopper Profile related
+- name: Product View Action
+  description: Product View Action related
+- name: Shopper Address
+  description: Shopper Address related
+- name: Shopper Wishlist
+  description: Shopper wishlist related
+- name: Shopper Cart
+  description: Shopper Cart
+- name: Shopper Order
+  description: Shopper Order
+- name: Shopper Product Review
+  description: Shopper Product Review related
+- name: Shopper Bank Cards
+  description: Bank Cards related
+- name: Shopper Profile Cards
+  description: Shopper Profile Cards related
+- name: Shopper Bank Account
+  description: Shopper Bank Account related
+- name: Shopper Wallet Action
+  description: Shopper Wallet Action
+- name: Shopper Likes Action
+  description: Shopper Likes Action
+- name: Admin Profile
+  description: Admin Profile related
+- name: Admin Action
+  description: Admin Action related
+- name: Merchant Profile
+  description: Merchant Profile related
+- name: Merchant Product Review
+  description: Merchant Product Review related
+- name: Merchant Product Action
+  description: Merchant Product Action related
+- name: Bank Action
+  description: Bank Action related
+paths:
+  "/admin":
+    post:
+      tags:
+      - Admin Profile
+      summary: Register as Admin 
+      description: Save the Admin data and return the Admin data with ID
+      operationId: saveUserUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: user
+        description: user
+        required: true
+        schema:
+          "$ref": "#/definitions/User"
+      - name: verifyUrl
+        in: header
+        description: verifyUrl
+        required: false
+        type: string
+      responses:
+        '201':
+          description: Created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«UserResponse»"
+        '400':
+          description: Bad requests
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+        '409':
+          description: Conflict
+      deprecated: false
+  "/admin/{adminId}":
+    get:
+      tags:
+      - Admin Profile
+      summary: Get Admin Details by Id
+      description: " Returns all users data in the form of list"
+      operationId: findUserUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: adminId
+        in: path
+        description: adminId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«User»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    put:
+      tags:
+      - Admin Profile
+      summary: Update admin details by Id
+      description: Saves the data with existing id
+      operationId: updateUserUsingPUT
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: adminId
+        in: path
+        description: adminId
+        required: true
+        type: integer
+        format: int32
+      - in: body
+        name: user
+        description: user
+        required: true
+        schema:
+          "$ref": "#/definitions/User"
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«UserResponse»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/bankaccounts":
+    get:
+      tags:
+      - Shopper Bank Account
+      summary: Get all bank account of shopper
+      description: Get all bank account of shopper
+      operationId: getAllBankAccountsByShopperIdUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: query
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Users data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«BankAccount»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given Card not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    post:
+      tags:
+      - Shopper Bank Account
+      summary: Create bank account
+      description: Create bank account
+      operationId: saveBankAccountUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: bankName
+        in: query
+        description: bankName
+        required: true
+        type: string
+      - name: email
+        in: query
+        description: email
+        required: true
+        type: string
+      - name: shopperId
+        in: query
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Users data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«BankAccount»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given Card not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    patch:
+      tags:
+      - Shopper Bank Account
+      summary: Update bank account balance
+      description: Update bank account balance
+      operationId: updateBankAccountBalanceUsingPATCH
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: action
+        in: query
+        description: action
+        required: true
+        type: string
+      - name: amount
+        in: query
+        description: amount
+        required: true
+        type: number
+        format: double
+      - name: number
+        in: query
+        description: number
+        required: true
+        type: string
+      responses:
+        '200':
+          description: Users data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«BankAccount»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given Card not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/bankaccounts/login":
+    post:
+      tags:
+      - Shopper Bank Account
+      summary: Validates bank account credential
+      description: Validates bank account credential
+      operationId: verifyBankAccountUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: bankName
+        in: query
+        description: bankName
+        required: true
+        type: string
+      - in: body
+        name: login
+        description: login
+        required: true
+        schema:
+          "$ref": "#/definitions/Login"
+      responses:
+        '200':
+          description: Users data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«BankAccount»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given Card not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/banks":
+    get:
+      tags:
+      - Bank Action
+      summary: Returns all the available bank names
+      description: Returns all the available bank names
+      operationId: getAllBankShortNameUsingGET
+      produces:
+      - application/xml
+      - application/json
+      responses:
+        '200':
+          description: Shoppers likes data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«string»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/cards":
+    get:
+      tags:
+      - Shopper Bank Cards
+      summary: Creates the new card for a given bank
+      description: Creates the new card for a given bank
+      operationId: saveCardUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: bankName
+        in: query
+        description: bankName
+        required: true
+        type: string
+      - name: cardType
+        in: query
+        description: cardType
+        required: true
+        type: string
+        enum:
+        - DEBIT
+        - CREDIT
+      - name: email
+        in: query
+        description: email
+        required: true
+        type: string
+      - name: name
+        in: query
+        description: name
+        required: true
+        type: string
+      - name: shopperId
+        in: query
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Users data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Card»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given Bank not found
+        '405':
+          description: Method not supported
+        '409':
+          description: Conflict
+      deprecated: false
+    post:
+      tags:
+      - Shopper Profile Cards
+      summary: Save the card data
+      description: Save the card data in the DB
+      operationId: saveCardUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: shopperCard
+        description: shopperCard
+        required: true
+        schema:
+          "$ref": "#/definitions/ShopperCard"
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«ShopperCard»"
+        '201':
+          description: Successfully created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«ShopperCard»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    patch:
+      tags:
+      - Shopper Bank Cards
+      summary: Update card balance
+      description: Update card balance
+      operationId: updateCardBalanceUsingPATCH
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: amount
+        in: query
+        description: amount
+        required: true
+        type: number
+        format: double
+      - name: cardNumber
+        in: query
+        description: cardNumber
+        required: true
+        type: string
+      responses:
+        '200':
+          description: Users data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Card»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given Card not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/cards/transaction":
+    post:
+      tags:
+      - Shopper Bank Cards
+      summary: Validates bank card with amount
+      description: Validates bank card with amount
+      operationId: validateCardWithAmountUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: amount
+        in: query
+        description: amount
+        required: true
+        type: number
+        format: double
+      - in: body
+        name: card
+        description: card
+        required: true
+        schema:
+          "$ref": "#/definitions/Card"
+      responses:
+        '200':
+          description: Users data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Card»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given Card not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/cards/verify":
+    post:
+      tags:
+      - Shopper Bank Cards
+      summary: Validates bank card
+      description: Validates bank card
+      operationId: validateCardUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: card
+        description: card
+        required: true
+        schema:
+          "$ref": "#/definitions/Card"
+      responses:
+        '200':
+          description: Users data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Card»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given Card not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/cards/{cardId}":
+    delete:
+      tags:
+      - Shopper Profile Cards
+      summary: Delete card data based on id
+      description: Deletes card from DB based id
+      operationId: removeCardByIdUsingDELETE
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: cardId
+        in: path
+        description: cardId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '201':
+          description: Successfully Returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/cards/{shopperId}":
+    get:
+      tags:
+      - Shopper Profile Cards
+      summary: get the card data based on type
+      description: Retriews the card data from the DB based on type
+      operationId: findCardByTypeAndUserIdUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      - name: type
+        in: query
+        description: type
+        required: true
+        type: string
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«ShopperCard»»"
+        '201':
+          description: Successfully Returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«ShopperCard»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/merchants":
+    get:
+      tags:
+      - Admin Action
+      summary: Returns all the merchant data of specific zone
+      description: " Returns all merchant data in the form of list"
+      operationId: findAllMerchantByZoneUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: zoneId
+        in: query
+        description: zoneId
+        required: true
+        type: string
+      responses:
+        '200':
+          description: Merchants data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«User»»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+    post:
+      tags:
+      - Merchant Profile
+      summary: Save the merchant data
+      description: Save the merchant data and return the merchant data with ID
+      operationId: saveMerchantUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: merchant
+        description: merchant
+        required: true
+        schema:
+          "$ref": "#/definitions/Merchant"
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«UserResponse»"
+        '201':
+          description: Successfully created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«UserResponse»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+        '409':
+          description: Conflict
+        '415':
+          description: Content type not supported
+      deprecated: false
+  "/merchants/status/zoneId":
+    get:
+      tags:
+      - Admin Action
+      summary: Returns all the merchant data with respect to status and zone
+      description: " Returns all merchant data in the form of list"
+      operationId: findAllMerchantsByStatusUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: status
+        in: query
+        description: status
+        required: false
+        type: string
+        default: ACTIVE
+      - name: zoneId
+        in: query
+        description: zoneId
+        required: true
+        type: string
+      responses:
+        '200':
+          description: Merchants data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«User»»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/merchants/{merchantId}":
+    get:
+      tags:
+      - Merchant Profile
+      summary: Returns single merchant based on id
+      description: " Returns a merchant"
+      operationId: findMerchantUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: merchantId
+        in: path
+        description: merchantId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: Merchant data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«User»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    put:
+      tags:
+      - Merchant Profile
+      summary: Saves the Updated merchant Data
+      description: Saves the data with existing id
+      operationId: updateMerchantUsingPUT
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: merchant
+        description: merchant
+        required: true
+        schema:
+          "$ref": "#/definitions/Merchant"
+      - name: merchantId
+        in: path
+        description: merchantId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Merchant»"
+        '204':
+          description: Data Updated
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Merchant»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+        '409':
+          description: Conflict
+        '415':
+          description: Content type not supported
+      deprecated: false
+  "/merchants/{merchantId}/status":
+    patch:
+      tags:
+      - Admin Action
+      summary: Saves merchant status to Blocked to Approved and visa-versa
+      description: " Updates merchant status to Blocked to Approved and visa-versa
+        and returns merchant data"
+      operationId: updateMerchantStatusUsingPATCH
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: merchantId
+        in: path
+        description: merchantId
+        required: true
+        type: integer
+        format: int32
+      - name: status
+        in: query
+        description: status
+        required: true
+        type: string
+      responses:
+        '200':
+          description: Merchants data is returned with specified status
+          schema:
+            "$ref": "#/definitions/ResponseStructure«UserResponse»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/products":
+    get:
+      tags:
+      - Merchant Product Action
+      - Product View Action
+      summary: Returns all the products
+      description: will find and return all the products
+      operationId: findAllUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: zoneId
+        in: query
+        description: zoneId
+        required: true
+        type: string
+      responses:
+        '200':
+          description: Products data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«Product»»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+    post:
+      tags:
+      - Merchant Product Action
+      summary: Save the product data
+      description: Save the product data and return the product data with ID
+      operationId: saveProductUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: merchantId
+        in: query
+        description: merchantId
+        required: true
+        type: integer
+        format: int32
+      - in: body
+        name: product
+        description: product
+        required: true
+        schema:
+          type: array
+          items:
+            "$ref": "#/definitions/Product"
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«ProductResponse»»"
+        '201':
+          description: Successfully created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«ProductResponse»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+        '415':
+          description: Content type not supported
+      deprecated: false
+    put:
+      tags:
+      - Merchant Product Action
+      summary: Saves the Updated Product Data
+      description: Saves the data with existing id
+      operationId: updateProductUsingPUT
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: product
+        description: product
+        required: true
+        schema:
+          "$ref": "#/definitions/Product"
+      - name: productId
+        in: query
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«ProductResponse»"
+        '204':
+          description: Successfully updated
+          schema:
+            "$ref": "#/definitions/ResponseStructure«ProductResponse»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+        '415':
+          description: Content type not supported
+      deprecated: false
+  "/products/alpha":
+    get:
+      tags:
+      - Product View Action
+      summary: Returns all the default products
+      description: will find and return all the default products
+      operationId: loadDefaultProductsUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: zoneId
+        in: query
+        description: zoneId
+        required: false
+        type: string
+        default: ALPHA
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«Product»»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/products/merchant/{merchantId}":
+    get:
+      tags:
+      - Merchant Product Action
+      summary: Returns all the products of specific merchant
+      description: will find and return all the products of specific merchant
+      operationId: findAllProductByMerchIdUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: merchantId
+        in: path
+        description: merchantId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: all the products data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«Product»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+        '415':
+          description: Content type not supported
+      deprecated: false
+  "/products/{productId}":
+    get:
+      tags:
+      - Merchant Product Action
+      summary: returns single product based on id
+      description: returns the product
+      operationId: findProductUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: productId
+        in: path
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: product is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Optional«Product»»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    delete:
+      tags:
+      - Merchant Product Action
+      summary: deletes the product based on id
+      description: delete the product from the database with the give id
+      operationId: deleteProductUsingDELETE
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: productId
+        in: path
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '204':
+          description: Product deleted
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/reviews":
+    post:
+      tags:
+      - Shopper Product Review
+      summary: Add a review to delivered product
+      description: Save the review data to corresponding product which was purchased
+        by corresponding customer ID
+      operationId: saveReviewUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: productId
+        in: query
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      - in: body
+        name: review
+        description: review
+        required: true
+        schema:
+          "$ref": "#/definitions/Review"
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Review»"
+        '201':
+          description: Created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Review»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/reviews/{productId}":
+    get:
+      tags:
+      - Merchant Product Review
+      - Shopper Product Review
+      summary: Get all the reviews of a product
+      description: 'returns all review for a product based on product id '
+      operationId: findReviewsUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: productId
+        in: path
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«Review»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/reviews/{reviewId}":
+    put:
+      tags:
+      - Shopper Product Review
+      summary: Update an added review
+      description: Update the review data to corresponding product which was purchased
+        by corresponding customer ID
+      operationId: updateReviewUsingPUT
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: productId
+        in: query
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      - in: body
+        name: review
+        description: review
+        required: true
+        schema:
+          "$ref": "#/definitions/Review"
+      - name: reviewId
+        in: path
+        description: reviewId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Review»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    delete:
+      tags:
+      - Merchant Product Review
+      - Shopper Product Review
+      summary: Delete an added review
+      description: 'delete the review for a given review Id '
+      operationId: deleteReviewUsingDELETE
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: productId
+        in: query
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      - name: reviewId
+        in: path
+        description: reviewId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers":
+    post:
+      tags:
+      - Shopper Profile
+      summary: Register as a shopper
+      description: Save the shopper data and return the shopper data with ID
+      operationId: saveShopperUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: zoneId
+        in: query
+        description: ALPHA
+      - in: body
+        name: shopperRequest
+        description: shopperRequest
+        required: true
+        schema:
+          "$ref": "#/definitions/ShopperRequest"
+      
+      responses:
+        '201':
+          description:	Created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«UserResponse»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+        '409':
+          description: Conflict
+      deprecated: false
+  "/shoppers/cards":
+    get:
+      tags:
+      - Shopper Profile Cards
+      summary: Returns all the shoppers cards
+      description: " Returns all shopper cards"
+      operationId: findAllShopperCardsUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: cardType
+        in: query
+        description: cardType
+        required: true
+        type: string
+        enum:
+        - DEBIT
+        - CREDIT
+      - name: shopperId
+        in: query
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Shoppers cards data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«Card»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/likes":
+    get:
+      tags:
+      - Shopper Likes Action
+      summary: Returns all the likes of shopper
+      description: Returns all the likes of shopper
+      operationId: getShopperLikesUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: query
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Shoppers likes data is returned
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Map«string,List«string»»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    delete:
+      tags:
+      - Shopper Likes Action
+      summary: Delete the shoppers like list
+      description: Delete the shoppers like list
+      operationId: deleteShopperLikesUsingDELETE
+      produces:
+      - "*/*"
+      parameters:
+      - name: category
+        in: query
+        description: category
+        required: true
+        type: string
+      - name: shopperId
+        in: query
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Shopper like list is Delete
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Map«string,List«string»»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    patch:
+      tags:
+      - Shopper Likes Action
+      summary: Update the shoppers like list
+      description: Update the shoppers like list
+      operationId: saveShopperLikesUsingPATCH
+      consumes:
+      - application/json
+      produces:
+      - "*/*"
+      parameters:
+      - in: body
+        name: likes
+        description: likes
+        required: true
+        schema:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+      - name: shopperId
+        in: query
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: Shopper like list is updated
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Map«string,List«string»»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}":
+    get:
+      tags:
+      - Shopper Profile
+      summary: Find Shopper data by shopperId
+      description: " Returns all users data in the form of list"
+      operationId: findUserUsingGET_1
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«User»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    patch:
+      tags:
+      - Shopper Profile
+      summary: Update the shopper Details
+      description: Saves the data with existing id
+      operationId: updateShopperUsingPATCH
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      - in: body
+        name: shopperRequest
+        description: shopperRequest
+        required: true
+        schema:
+          "$ref": "#/definitions/ShopperRequest"
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«UserResponse»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+        '409':
+          description: Conflict
+      deprecated: false
+  "/shoppers/{shopperId}/address":
+    get:
+      tags:
+      - Shopper Address
+      summary: Get all the addresses
+      description: Get all the addresses of the specified User with ID
+      operationId: getAllUserAddressUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«Address»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    post:
+      tags:
+      - Shopper Address
+      summary: Add a new address
+      description: Save the User address and return the User address with ID
+      operationId: saveUserAddressUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: address
+        description: address
+        required: true
+        schema:
+          "$ref": "#/definitions/Address"
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      - name: Deliverable PinCode
+        in: 
+        description: 432101,432102,432103,432104,432105,432106,560010
+        required: false
+        type: string
+        allowEmptyValue: false
+
+      responses:
+        '201':
+          description: Created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Address»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/address/{addressId}":
+    get:
+      tags:
+      - Shopper Address
+      summary: Get a particular address by addressId
+      description: Get the address of the specified User with ID
+      operationId: getUserAddressUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: addressId
+        in: path
+        description: addressId
+        required: true
+        type: integer
+        format: int32
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Address»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    put:
+      tags:
+      - Shopper Address
+      summary: Update an added address
+      description: Saves the address with existing address ID
+      operationId: updateUserAddressUsingPUT
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: address
+        description: address
+        required: true
+        schema:
+          "$ref": "#/definitions/Address"
+      - name: addressId
+        in: path
+        description: addressId
+        required: true
+        type: integer
+        format: int32
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Address»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    delete:
+      tags:
+      - Shopper Address
+      summary: Delete an address
+      description: Delete the User address from the database for the specified ID
+      operationId: deleteUserAddressUsingDELETE
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: addressId
+        in: path
+        description: addressId
+        required: true
+        type: integer
+        format: int32
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '204':
+          description: No Content
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/carts":
+    get:
+      tags:
+      - Shopper Cart
+      summary: Get all the products from the cart
+      description: Specified user id all cart Item retrieved from DB
+      operationId: getAllProductsOfUserCartUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Set«Item»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    post:
+      tags:
+      - Shopper Cart
+      summary: Add a product to the cart
+      description: Specified user id cart Item saved to DB
+      operationId: addProductUserCartUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: item
+        description: item
+        required: true
+        schema:
+          "$ref": "#/definitions/Item"
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '201':
+          description: 'Created '
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Item»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/carts/{itemId}":
+    put:
+      tags:
+      - Shopper Cart
+      summary: Update a product in the cart
+      description: Specified user id cart Item updated to DB
+      operationId: updateProductInUserCartUsingPUT
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: item
+        description: item
+        required: true
+        schema:
+          "$ref": "#/definitions/Item"
+      - name: itemId
+        in: path
+        description: itemId
+        required: true
+        type: integer
+        format: int32
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Item»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/carts/{productId}":
+    delete:
+      tags:
+      - Shopper Cart
+      summary: Delete a product from the cart
+      description: Specified user id cart Item deleted from DB
+      operationId: deleteProductFromUserCartUsingDELETE
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: productId
+        in: path
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Set«Item»»"
+        '204':
+          description: Successfully deleted
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Set«Item»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/orders":
+    get:
+      tags:
+      - Shopper Order
+      summary: Display order history
+      description: Specified user order retrieved from DB
+      operationId: getAllOrderUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«ShopperOrder»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    post:
+      tags:
+      - Shopper Order
+      summary: Place order from cart
+      description: Specified user id all cart items order is stored into DB
+      operationId: placeOrderUsingPOST
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      - in: body
+        name: shopperOrderRequest
+        description: shopperOrderRequest
+        required: true
+        schema:
+          "$ref": "#/definitions/ShopperOrderRequest"
+      responses:
+      
+        '201':
+          description: Created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«ShopperOrder»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/orders/{orderId}":
+    patch:
+      tags:
+      - Shopper Order
+      summary: Update order status
+      description: Order status will be modified in the DB
+      operationId: cancelOrderUsingPATCH
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: orderId
+        in: path
+        description: orderId
+        required: true
+        type: integer
+        format: int32
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      - name: status
+        in: query
+        description: IN_TRANSIT, PLACED, CANCELLED, DISPATCHED, OUT_FOR_DELIVERY,
+          DELIVERED, REJECTED
+        required: false
+        type: string
+        allowEmptyValue: false
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«ShopperOrder»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/orders/{orderId}/invoice":
+    get:
+      tags:
+      - Shopper Order
+      summary: Generate Invoice copy
+      description: Specified user order retrieved from DB based on id
+      operationId: generateInvoiceUsingGET
+      produces:
+      - application/pdf
+      parameters:
+      - name: orderId
+        in: path
+        description: orderId
+        required: true
+        type: integer
+        format: int32
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/Resource"
+        '400':
+          description: User order info not retrieved
+      deprecated: false
+  "/shoppers/{shopperId}/wallets":
+    get:
+      tags:
+      - Shopper Wallet Action
+      summary: Get all Wallet Transactions
+      description: All transactions of shopper with Shopper Id
+      operationId: getAllValetTransactionUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int64
+      responses:
+        '200':
+          description: successful
+          schema:
+            "$ref": "#/definitions/ResponseStructure«List«ValetTransaction»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/wishlist":
+    get:
+      tags:
+      - Shopper Wishlist
+      summary: Get all the products from wishlist
+      description: Specified user id all Wishlist Item retrieved from DB
+      operationId: getAllProductsOfUserFavouritesUsingGET
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Set«Item»»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+    post:
+      tags:
+      - Shopper Wishlist
+      summary: Add a product to the wishlist
+      description: Specified user id Wishlist Item saved to DB
+      operationId: addProductUserFavouritesUsingPOST
+      consumes:
+      - application/xml
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: item
+        description: item
+        required: true
+        schema:
+          "$ref": "#/definitions/Item"
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '201':
+          description: 'Created '
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Item»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/shoppers/{shopperId}/wishlist/{productId}":
+    delete:
+      tags:
+      - Shopper Wishlist
+      summary: Delete a product from wishlist
+      description: Specified user id Wishlist Item deleted from DB
+      operationId: deleteProductFromUserFavouritesUsingDELETE
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: productId
+        in: path
+        description: productId
+        required: true
+        type: integer
+        format: int32
+      - name: shopperId
+        in: path
+        description: shopperId
+        required: true
+        type: integer
+        format: int32
+      responses:
+        '204':
+          description: No Content
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '400':
+          description: Bad request
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '404':
+          description: Given ID not found
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/users/forgot-password":
+    post:
+      tags:
+      - Shopper Profile
+      summary: Genarates URL for forgot password
+      description: URL sent to user mail to change the user password
+      operationId: forgotPassWordUsingPOST
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: email
+        in: header
+        description: email
+        required: true
+        type: string
+      - name: role
+        in: header
+        description: role
+        required: true
+        type: string
+      - name: verifyUrl
+        in: header
+        description: verifyUrl
+        required: false
+        type: string
+      responses:
+        '200':
+          description: Password reset mail Sent
+          schema:
+            "$ref": "#/definitions/ResponseStructure«Map«string,string»»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/users/login":
+    post:
+      tags:
+      - Shopper Profile
+      summary: Shopper Login
+      description: 'Returns User based on Email and Password '
+      operationId: validateUserUsingPOST
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: login
+        description: login
+        required: true
+        schema:
+          "$ref": "#/definitions/Login"
+      - name: role
+        description: ADMIN,MERCHANT,SHOPPER
+        required: false
+        type: string
+        
+      responses:
+        '200':
+          description: OK
+          schema:
+            "$ref": "#/definitions/ResponseStructure«UserResponse»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/users/reset-password":
+    post:
+      tags:
+      - Shopper Profile
+      summary: Resets the password
+      description: Password is reset in the database
+      operationId: resetPassWordUsingPOST
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - in: body
+        name: password
+        description: password
+        required: false
+        schema:
+          type: string
+      - name: token
+        in: header
+        description: token
+        required: true
+        type: string
+      responses:
+        '200':
+          description: Password reset succesfull
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+  "/users/verify-account":
+    post:
+      tags:
+      - Shopper Profile
+      summary: Set user password
+      description: Need to use the token recived for email
+      operationId: verifyAccountUsingPOST
+      consumes:
+      - application/json
+      produces:
+      - application/xml
+      - application/json
+      parameters:
+      - name: password
+        in: header
+        description: password
+        required: true
+        type: string
+      - name: token
+        in: query
+        description: token
+        required: true
+        type: string
+      responses:
+        '200':
+          description: Password created
+          schema:
+            "$ref": "#/definitions/ResponseStructure«string»"
+        '401':
+          description: Not Authorised
+        '403':
+          description: Access Forbidden
+        '405':
+          description: Method not supported
+      deprecated: false
+definitions:
+  Address:
+    type: object
+    properties:
+      addressId:
+        type: integer
+        format: int64
+      buildingInfo:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      landmark:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      pincode:
+        type: string
+      state:
+        type: string
+      streetInfo:
+        type: string
+      type:
+        type: string
+    title: Address
+  Bank:
+    type: object
+    properties:
+      accountCountNumber:
+        type: string
+      bankId:
+        type: integer
+        format: int64
+      bankName:
+        type: string
+      bankShortName:
+        type: string
+      cardCountNumber:
+        type: string
+    title: Bank
+  BankAccount:
+    type: object
+    properties:
+      balance:
+        type: number
+        format: double
+      bankAccountId:
+        type: integer
+        format: int64
+      bankAccountNumber:
+        type: string
+      bankName:
+        type: string
+      email:
+        type: string
+      password:
+        type: string
+      shopperId:
+        type: integer
+        format: int64
+    title: BankAccount
+  Card:
+    type: object
+    properties:
+      balance:
+        type: number
+        format: double
+      bankName:
+        type: string
+      cardId:
+        type: integer
+        format: int64
+      cardType:
+        type: string
+        enum:
+        - DEBIT
+        - CREDIT
+      cvv:
+        type: integer
+        format: int32
+      email:
+        type: string
+      expiryDate:
+        type: string
+      nameOnCard:
+        type: string
+      number:
+        type: string
+      pin:
+        type: integer
+        format: int32
+      shopperId:
+        type: integer
+        format: int64
+    title: Card
+  Company:
+    type: object
+    properties:
+      address:
+        "$ref": "#/definitions/Address"
+      companyId:
+        type: integer
+        format: int64
+      email:
+        type: string
+      gstn:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+      registerNumber:
+        type: string
+      webAddress:
+        type: string
+    title: Company
+  File:
+    type: object
+    properties:
+      absolute:
+        type: boolean
+      absoluteFile:
+        "$ref": "#/definitions/File"
+      absolutePath:
+        type: string
+      canonicalFile:
+        "$ref": "#/definitions/File"
+      canonicalPath:
+        type: string
+      directory:
+        type: boolean
+      file:
+        type: boolean
+      freeSpace:
+        type: integer
+        format: int64
+      hidden:
+        type: boolean
+      name:
+        type: string
+      parent:
+        type: string
+      parentFile:
+        "$ref": "#/definitions/File"
+      path:
+        type: string
+      totalSpace:
+        type: integer
+        format: int64
+      usableSpace:
+        type: integer
+        format: int64
+    title: File
+  ImageFileResponse:
+    type: object
+    properties:
+      imageId:
+        type: string
+      imageName:
+        type: string
+      shopperId:
+        type: integer
+        format: int64
+    title: ImageFileResponse
+  InputStream:
+    type: object
+    title: InputStream
+  Item:
+    type: object
+    properties:
+      productId:
+        type: integer
+        format: int32
+      quantity:
+        type: integer
+        format: int32
+    title: Item
+  LoadFile:
+    type: object
+    properties:
+      file:
+        type: string
+        format: byte
+      fileSize:
+        type: string
+      fileType:
+        type: string
+      filename:
+        type: string
+    title: LoadFile
+  Login:
+    type: object
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      role:
+        type: string
+        enum:
+        - ADMIN
+        - SHOPPER
+        - MERCHANT
+        - SUPER_ADMIN
+    title: Login
+  Map«string,List«string»»:
+    type: object
+    title: Map«string,List«string»»
+    additionalProperties:
+      "$ref": "#/definitions/List"
+  Map«string,string»:
+    type: object
+    title: Map«string,string»
+    additionalProperties:
+      type: string
+  Merchant:
+    type: object
+    required:
+    - city
+    - country
+    - email
+    - firstName
+    - gender
+    - lastName
+    - password
+    - phone
+    - state
+    properties:
+      city:
+        type: string
+      commission:
+        type: number
+        format: double
+      company:
+        "$ref": "#/definitions/Company"
+      country:
+        type: string
+      createdDateTime:
+        type: string
+        format: date-time
+      dob:
+        type: string
+        format: date
+      email:
+        type: string
+      firstName:
+        type: string
+      gender:
+        type: string
+      imageId:
+        type: string
+      jwtToken:
+        type: string
+      lastName:
+        type: string
+      password:
+        type: string
+      phone:
+        type: string
+      productAdded:
+        type: integer
+        format: int32
+      productLimit:
+        type: integer
+        format: int32
+      role:
+        type: string
+        enum:
+        - ADMIN
+        - SHOPPER
+        - MERCHANT
+        - SUPER_ADMIN
+      state:
+        type: string
+      status:
+        type: string
+        enum:
+        - ACTIVE
+        - IN_ACTIVE
+        - BLOCKED
+        - APPROVED
+      token:
+        type: string
+      zoneId:
+        type: string
+    title: Merchant
+  Optional«Product»:
+    type: object
+    properties:
+      empty:
+        type: boolean
+      present:
+        type: boolean
+    title: Optional«Product»
+  Product:
+    type: object
+    required:
+    - brand
+    - category
+    - merchantId
+    - title
+    - type
+    properties:
+      brand:
+        type: string
+      category:
+        type: string
+      createdDateTime:
+        type: string
+        format: date-time
+      description:
+        type: string
+      merchantId:
+        type: integer
+        format: int64
+      name:
+        type: string
+      offer:
+        type: number
+        format: double
+      price:
+        type: number
+        format: double
+      productId:
+        type: integer
+        format: int64
+      productImageURLs:
+        type: array
+        items:
+          type: string
+      quantity:
+        type: integer
+        format: int32
+      rating:
+        type: number
+        format: double
+      reviews:
+        type: array
+        items:
+          "$ref": "#/definitions/Review"
+      searchTags:
+        type: array
+        items:
+          type: string
+      status:
+        type: string
+        enum:
+        - ACTIVE
+        - IN_ACTIVE
+        - BLOCKED
+        - APPROVED
+      thumbnailURL:
+        type: string
+      title:
+        type: string
+      type:
+        type: string
+      zoneId:
+        type: string
+    title: Product
+  ProductResponse:
+    type: object
+    properties:
+      category:
+        type: string
+      merchantId:
+        type: integer
+        format: int64
+      name:
+        type: string
+      productId:
+        type: integer
+        format: int64
+      type:
+        type: string
+    title: ProductResponse
+  Resource:
+    type: object
+    properties:
+      description:
+        type: string
+      file:
+        "$ref": "#/definitions/File"
+      filename:
+        type: string
+      inputStream:
+        "$ref": "#/definitions/InputStream"
+      open:
+        type: boolean
+      readable:
+        type: boolean
+      uri:
+        "$ref": "#/definitions/URI"
+      url:
+        "$ref": "#/definitions/URL"
+    title: Resource
+  ResponseStructure«Address»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/Address"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Address»
+  ResponseStructure«BankAccount»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/BankAccount"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«BankAccount»
+  ResponseStructure«Bank»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/Bank"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Bank»
+  ResponseStructure«Card»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/Card"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Card»
+  ResponseStructure«ImageFileResponse»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/ImageFileResponse"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«ImageFileResponse»
+  ResponseStructure«Item»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/Item"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Item»
+  ResponseStructure«List«Address»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/Address"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«Address»»
+  ResponseStructure«List«BankAccount»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/BankAccount"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«BankAccount»»
+  ResponseStructure«List«Card»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/Card"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«Card»»
+  ResponseStructure«List«ProductResponse»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/ProductResponse"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«ProductResponse»»
+  ResponseStructure«List«Product»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/Product"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«Product»»
+  ResponseStructure«List«Review»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/Review"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«Review»»
+  ResponseStructure«List«ShopperCard»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/ShopperCard"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«ShopperCard»»
+  ResponseStructure«List«ShopperOrder»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/ShopperOrder"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«ShopperOrder»»
+  ResponseStructure«List«User»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/User"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«User»»
+  ResponseStructure«List«ValetTransaction»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/ValetTransaction"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«ValetTransaction»»
+  ResponseStructure«List«string»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          type: string
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«List«string»»
+  ResponseStructure«Map«string,List«string»»»:
+    type: object
+    properties:
+      data:
+        type: object
+        additionalProperties:
+          type: array
+          items:
+            type: string
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Map«string,List«string»»»
+  ResponseStructure«Map«string,object»»:
+    type: object
+    properties:
+      data:
+        type: object
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Map«string,object»»
+  ResponseStructure«Map«string,string»»:
+    type: object
+    properties:
+      data:
+        type: object
+        additionalProperties:
+          type: string
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Map«string,string»»
+  ResponseStructure«Merchant»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/Merchant"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Merchant»
+  ResponseStructure«Optional«Product»»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/Optional«Product»"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Optional«Product»»
+  ResponseStructure«ProductResponse»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/ProductResponse"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«ProductResponse»
+  ResponseStructure«Review»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/Review"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Review»
+  ResponseStructure«Set«Item»»:
+    type: object
+    properties:
+      data:
+        type: array
+        items:
+          "$ref": "#/definitions/Item"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«Set«Item»»
+  ResponseStructure«ShopperCard»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/ShopperCard"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«ShopperCard»
+  ResponseStructure«ShopperOrder»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/ShopperOrder"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«ShopperOrder»
+  ResponseStructure«UserResponse»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/UserResponse"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«UserResponse»
+  ResponseStructure«User»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/User"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«User»
+  ResponseStructure«ValetTransaction»:
+    type: object
+    properties:
+      data:
+        "$ref": "#/definitions/ValetTransaction"
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«ValetTransaction»
+  ResponseStructure«string»:
+    type: object
+    properties:
+      data:
+        type: string
+      message:
+        type: string
+      statusCode:
+        type: integer
+        format: int32
+    title: ResponseStructure«string»
+  Review:
+    type: object
+    properties:
+      dateTime:
+        type: string
+        format: date-time
+      description:
+        type: string
+      heading:
+        type: string
+      rating:
+        type: number
+        format: double
+      shopperId:
+        type: integer
+        format: int32
+      shopperName:
+        type: string
+    title: Review
+  ShopperCard:
+    type: object
+    properties:
+      cvv:
+        type: string
+      expiryDate:
+        type: string
+      id:
+        type: integer
+        format: int64
+      nameOnCard:
+        type: string
+      number:
+        type: string
+      type:
+        type: string
+      userId:
+        type: integer
+        format: int64
+    title: ShopperCard
+  ShopperOrder:
+    type: object
+    properties:
+      actualPrice:
+        type: number
+        format: double
+      address:
+        "$ref": "#/definitions/Address"
+      deliveredDate:
+        type: string
+        format: date-time
+      discountPrice:
+        type: number
+        format: double
+      lastModifiedDate:
+        type: string
+        format: date-time
+      orderDate:
+        type: string
+        format: date-time
+      orderId:
+        type: integer
+        format: int64
+      orderStatus:
+        type: string
+        enum:
+        - IN_TRANSIT
+        - PLACED
+        - CANCELLED
+        - DISPATCHED
+        - OUT_FOR_DELIVERY
+        - DELIVERED
+        - REJECTED
+      orderedItems:
+        type: array
+        items:
+          "$ref": "#/definitions/Item"
+      paymentMode:
+        type: string
+        enum:
+        - COD
+        - NET_BANKING
+        - CREDIT_CARD
+        - DEBIT_CARD
+      shopperId:
+        type: integer
+        format: int64
+      totalPrice:
+        type: number
+        format: double
+      transactionId:
+        type: integer
+        format: int64
+    title: ShopperOrder
+  ShopperOrderRequest:
+    type: object
+    properties:
+      address:
+        "$ref": "#/definitions/Address"
+      paymentMode:
+        type: string
+        enum:
+        - COD
+        - NET_BANKING
+        - CREDIT_CARD
+        - DEBIT_CARD
+    title: ShopperOrderRequest
+  ShopperRequest:
+    type: object
+    required:
+    - city
+    - country
+    - email
+    - gender
+    - password
+    - state
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      email:
+        type: string
+      firstName:
+        type: string
+      gender:
+        type: string
+        enum:
+        - MALE
+        - FEMALE
+        - OTHER
+      lastName:
+        type: string
+      password:
+        type: string
+      phone:
+        type: integer
+        format: int64
+      state:
+        type: string
+      zoneId:
+        type: string
+    title: ShopperRequest
+  URI:
+    type: object
+    properties:
+      absolute:
+        type: boolean
+      authority:
+        type: string
+      fragment:
+        type: string
+      host:
+        type: string
+      opaque:
+        type: boolean
+      path:
+        type: string
+      port:
+        type: integer
+        format: int32
+      query:
+        type: string
+      rawAuthority:
+        type: string
+      rawFragment:
+        type: string
+      rawPath:
+        type: string
+      rawQuery:
+        type: string
+      rawSchemeSpecificPart:
+        type: string
+      rawUserInfo:
+        type: string
+      scheme:
+        type: string
+      schemeSpecificPart:
+        type: string
+      userInfo:
+        type: string
+    title: URI
+  URL:
+    type: object
+    properties:
+      authority:
+        type: string
+      content:
+        type: object
+      defaultPort:
+        type: integer
+        format: int32
+      file:
+        type: string
+      host:
+        type: string
+      path:
+        type: string
+      port:
+        type: integer
+        format: int32
+      protocol:
+        type: string
+      query:
+        type: string
+      ref:
+        type: string
+      userInfo:
+        type: string
+    title: URL
+  User:
+    type: object
+    required:
+    - city
+    - country
+    - email
+    - firstName
+    - gender
+    - lastName
+    - password
+    - phone
+    - state
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      createdDateTime:
+        type: string
+        format: date-time
+      dob:
+        type: string
+        format: date
+      email:
+        type: string
+      firstName:
+        type: string
+      gender:
+        type: string
+      imageId:
+        type: string
+      jwtToken:
+        type: string
+      lastName:
+        type: string
+      password:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+        enum:
+        - ADMIN
+        - SHOPPER
+        - MERCHANT
+        - SUPER_ADMIN
+      state:
+        type: string
+      status:
+        type: string
+        enum:
+        - ACTIVE
+        - IN_ACTIVE
+        - BLOCKED
+        - APPROVED
+      token:
+        type: string
+      zoneId:
+        type: string
+    title: User
+  UserResponse:
+    type: object
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      createdDateTime:
+        type: string
+        format: date-time
+      email:
+        type: string
+      firstName:
+        type: string
+      imageId:
+        type: string
+      jwtToken:
+        type: string
+      lastName:
+        type: string
+      role:
+        type: string
+        enum:
+        - ADMIN
+        - SHOPPER
+        - MERCHANT
+        - SUPER_ADMIN
+      state:
+        type: string
+      status:
+        type: string
+        enum:
+        - ACTIVE
+        - IN_ACTIVE
+        - BLOCKED
+        - APPROVED
+      userId:
+        type: integer
+        format: int64
+      zoneId:
+        type: string
+    title: UserResponse
+  ValetTransaction:
+    type: object
+    properties:
+      balance:
+        type: number
+        format: double
+      message:
+        type: string
+      shopperId:
+        type: integer
+        format: int64
+      transactionAmount:
+        type: number
+        format: double
+      transactionDateTime:
+        type: string
+        format: date-time
+      transactionType:
+        type: string
+      valetTransactionId:
+        type: integer
+        format: int64
+    title: ValetTransaction
+
+

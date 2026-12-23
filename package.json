@@ -1,0 +1,31 @@
+{
+  "name": "demowebshop-framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:api": "playwright test --project=shoppersstack-api",
+    "test:ui": "playwright test --project=chromium"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
+    "eslint": "^10.16.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "ajv": "^8.20.0",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "xlsx": "^0.18.5"
+  }
+}

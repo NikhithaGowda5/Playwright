@@ -1,0 +1,5 @@
+[
+  { "label": "wrong password", "emailKind": "valid", "passwordKind": "wrong" },
+  { "label": "unknown email", "emailKind": "unknown", "passwordKind": "wrong" },
+  { "label": "empty password", "emailKind": "valid", "passwordKind": "empty" }
+]
