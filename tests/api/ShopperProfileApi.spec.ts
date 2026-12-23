@@ -1,7 +1,7 @@
 import { test, expect } from '@fixtures/pagefixtures';
 import { ENV } from '@config/envconfig';
+import { faker } from '@faker-js/faker';
 import { readData } from '@utils/ApiHelper';
-import { randomProfileUpdate } from '@utils/FakerData';
 
 test.describe('Shopper profile API @api', () => {
   test('gets profile and rejects missing or wrong tokens @api', async ({ request, ShopperApi }) => {
@@ -19,19 +19,15 @@ test.describe('Shopper profile API @api', () => {
 
     await test.step('Request profile without a token', async () => {
       const shopperId = ShopperApi.getAuthenticatedUserId();
-      const response = await request.get(`/shoppers/${shopperId}`);
-      const body = await response.text();
-      console.log(`No-token profile status/body: ${response.status()} ${body}`);
+      const response = await request.get(`shoppers/${shopperId}`);
       expect(response.status()).toBeGreaterThanOrEqual(400);
     });
 
     await test.step('Request profile with a wrong token', async () => {
       const shopperId = ShopperApi.getAuthenticatedUserId();
-      const response = await request.get(`/shoppers/${shopperId}`, {
+      const response = await request.get(`shoppers/${shopperId}`, {
         headers: { Authorization: 'Bearer invalid-api-token' },
       });
-      const body = await response.text();
-      console.log(`Wrong-token profile status/body: ${response.status()} ${body}`);
       expect(response.status()).toBeGreaterThanOrEqual(400);
     });
   });
@@ -45,8 +41,37 @@ test.describe('Shopper profile API @api', () => {
     let changedCity = '';
 
     await test.step('Patch profile', async () => {
-      const data = randomProfileUpdate();
-      changedCity = data.city as string;
+      const profileResponse = await ShopperApi.getProfile();
+      expect(profileResponse.status()).toBe(200);
+      const profile = await readData<{
+        country: string;
+        firstName: string;
+        gender: string;
+        lastName: string;
+        phone: string | number;
+        state: string;
+        zoneId?: string;
+      }>(profileResponse);
+      expect(typeof profile.country).toBe('string');
+      expect(typeof profile.firstName).toBe('string');
+      expect(typeof profile.gender).toBe('string');
+      expect(typeof profile.lastName).toBe('string');
+      expect(Number.isSafeInteger(Number(profile.phone))).toBeTruthy();
+      expect(typeof profile.state).toBe('string');
+      changedCity = faker.location.city();
+
+      const data = {
+        city: changedCity,
+        country: profile.country,
+        email: ENV.apiEmail,
+        firstName: profile.firstName,
+        gender: profile.gender,
+        lastName: profile.lastName,
+        password: ENV.apiPassword,
+        phone: Number(profile.phone),
+        state: profile.state,
+        zoneId: profile.zoneId ?? 'ALPHA',
+      };
       const response = await ShopperApi.updateProfile(data);
       expect(response.status()).toBe(200);
     });

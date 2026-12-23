@@ -22,11 +22,10 @@ test.describe('Shopper authentication API @api', () => {
         const password = invalidLogin.passwordKind === 'empty'
           ? ''
           : `${ENV.apiPassword}-invalid`;
-        const response = await request.post('/users/login', {
+        const response = await request.post('users/login', {
           data: { email, password, role: 'SHOPPER' },
         });
         const body = await response.text();
-        console.log(`Invalid login status/body [${invalidLogin.label}]: ${response.status()} ${body}`);
 
         expect(response.status()).toBeGreaterThanOrEqual(400);
         expect(body).not.toContain('jwtToken');
@@ -37,8 +36,6 @@ test.describe('Shopper authentication API @api', () => {
   test('valid login data passes login schema @api', async ({ ShopperApi }) => {
     await test.step('Log in and validate returned data', async () => {
       const response = await ShopperApi.login();
-      const body = await response.text();
-      console.log(`Valid login status/body: ${response.status()} ${body}`);
       expect(response.status()).toBe(200);
       const data = await readData<unknown>(response);
       expect(validateSchema(data, loginSchema)).toBeTruthy();

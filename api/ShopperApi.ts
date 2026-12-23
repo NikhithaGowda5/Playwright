@@ -12,7 +12,7 @@ export class ShopperApi {
 
   /** Log in as a shopper and store the authentication values. */
   async login(): Promise<APIResponse> {
-    const response = await this.request.post('/users/login', {
+    const response = await this.request.post('users/login', {
       data: {
         email: ENV.apiEmail,
         password: ENV.apiPassword,
@@ -31,7 +31,7 @@ export class ShopperApi {
 
   /** Return products for a zone. */
   async getProducts(zoneId: string): Promise<APIResponse> {
-    return this.request.get('/products', {
+    return this.request.get('products', {
       params: { zoneId },
       headers: this.authHeaders(),
     });
@@ -39,7 +39,7 @@ export class ShopperApi {
 
   /** Return a product by id. */
   async getProduct(id: number): Promise<APIResponse> {
-    return this.request.get(`/products/${id}`, {
+    return this.request.get(`products/${id}`, {
       headers: this.authHeaders(),
     });
   }
@@ -47,7 +47,7 @@ export class ShopperApi {
   /** Return the authenticated shopper profile. */
   async getProfile(): Promise<APIResponse> {
     this.requireUserId();
-    return this.request.get(`/shoppers/${this.userId}`, {
+    return this.request.get(`shoppers/${this.userId}`, {
       headers: this.authHeaders(),
     });
   }
@@ -55,7 +55,7 @@ export class ShopperApi {
   /** Update the authenticated shopper profile. */
   async updateProfile(data: object): Promise<APIResponse> {
     this.requireUserId();
-    return this.request.patch(`/shoppers/${this.userId}`, {
+    return this.request.patch(`shoppers/${this.userId}`, {
       data,
       headers: this.authHeaders(),
     });
@@ -64,7 +64,7 @@ export class ShopperApi {
   /** Add an address for the authenticated shopper. */
   async addAddress(data: object): Promise<APIResponse> {
     this.requireUserId();
-    return this.request.post(`/shoppers/${this.userId}/address`, {
+    return this.request.post(`shoppers/${this.userId}/address`, {
       data,
       headers: this.authHeaders(),
     });
@@ -73,7 +73,7 @@ export class ShopperApi {
   /** Return all addresses for the authenticated shopper. */
   async getAddresses(): Promise<APIResponse> {
     this.requireUserId();
-    return this.request.get(`/shoppers/${this.userId}/address`, {
+    return this.request.get(`shoppers/${this.userId}/address`, {
       headers: this.authHeaders(),
     });
   }
@@ -81,7 +81,7 @@ export class ShopperApi {
   /** Update an address for the authenticated shopper. */
   async updateAddress(id: number, data: object): Promise<APIResponse> {
     this.requireUserId();
-    return this.request.put(`/shoppers/${this.userId}/address/${id}`, {
+    return this.request.put(`shoppers/${this.userId}/address/${id}`, {
       data,
       headers: this.authHeaders(),
     });
@@ -90,7 +90,7 @@ export class ShopperApi {
   /** Delete an address for the authenticated shopper. */
   async deleteAddress(id: number): Promise<APIResponse> {
     this.requireUserId();
-    return this.request.delete(`/shoppers/${this.userId}/address/${id}`, {
+    return this.request.delete(`shoppers/${this.userId}/address/${id}`, {
       headers: this.authHeaders(),
     });
   }
